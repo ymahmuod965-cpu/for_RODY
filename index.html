@@ -1,0 +1,261 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سنة جديدة مع رودينا ❤️</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap');
+
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:'Cairo',sans-serif;
+ color:white;
+ text-align:center;
+ background:linear-gradient(135deg,#100b29,#30134c,#741c59);
+ min-height:100vh;
+ overflow-x:hidden;
+}
+#stars{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.star{
+ position:absolute;
+ color:#ffe6a6;
+ animation:twinkle 2s infinite alternate;
+}
+@keyframes twinkle{from{opacity:.2}to{opacity:1}}
+main{position:relative;z-index:1;padding:35px 16px 60px}
+section{
+ max-width:650px;
+ margin:22px auto;
+ padding:25px 20px;
+ border:1px solid #ffffff30;
+ border-radius:25px;
+ background:#ffffff12;
+ backdrop-filter:blur(8px);
+ box-shadow:0 10px 35px #0003;
+}
+h1{font-size:clamp(30px,8vw,48px);color:#ffd88c;margin:10px 0}
+h2{color:#ffb9d8}
+p{line-height:2}
+.name{color:#ffb4d4}
+.counter{
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:10px;
+ direction:rtl;
+ margin-top:20px;
+}
+.unit{
+ background:#ffffff17;
+ border:1px solid #ffffff35;
+ border-radius:16px;
+ padding:12px;
+ min-width:75px;
+}
+.unit strong{display:block;font-size:27px;color:#ffda92}
+button{
+ border:0;
+ border-radius:30px;
+ padding:13px 25px;
+ margin:10px 5px;
+ font-family:inherit;
+ font-weight:bold;
+ font-size:16px;
+ cursor:pointer;
+ background:linear-gradient(90deg,#ff8fbd,#ffd28a);
+ color:#381339;
+ transition:.2s;
+}
+button:active{transform:scale(.95)}
+.hidden{display:none}
+.letter{
+ text-align:right;
+ background:#fff8f0;
+ color:#51234a;
+ border-radius:20px;
+ padding:22px;
+ line-height:2.2;
+ white-space:pre-line;
+}
+.gift{font-size:85px;cursor:pointer;display:inline-block;animation:bounce 1.5s infinite}
+@keyframes bounce{50%{transform:translateY(-12px)}}
+#fireworks{position:fixed;inset:0;pointer-events:none;z-index:3}
+.heart{
+ position:fixed;
+ bottom:-30px;
+ z-index:2;
+ pointer-events:none;
+ animation:float 5s linear forwards;
+}
+@keyframes float{
+ to{transform:translateY(-110vh) rotate(360deg);opacity:0}
+}
+footer{padding:25px;color:#ffd6e8}
+</style>
+</head>
+<body>
+<div id="stars"></div>
+<canvas id="fireworks"></canvas>
+
+<main>
+<section>
+ <div style="font-size:55px">🎄✨🎆</div>
+ <h1>كل سنة وإنتِ طيبة</h1>
+ <h2>يا <span class="name">رودينا</span> ❤️</h2>
+ <p>سنة جديدة، وأمنيات جديدة، وذكريات جميلة مستنيانا.</p>
+ <button onclick="start()">افتحي مفاجأتك ❤️</button>
+</section>
+
+<section>
+ <h2>⏳ العد التنازلي للسنة الجديدة</h2>
+ <div class="counter">
+  <div class="unit"><strong id="days">0</strong>يوم</div>
+  <div class="unit"><strong id="hours">0</strong>ساعة</div>
+  <div class="unit"><strong id="minutes">0</strong>دقيقة</div>
+  <div class="unit"><strong id="seconds">0</strong>ثانية</div>
+ </div>
+ <p id="countText">كل ثانية بتقربنا من سنة جديدة 🎉</p>
+</section>
+
+<section id="message" class="hidden">
+ <div style="font-size:45px">💌</div>
+ <h2>رسالة مخصوص ليكي يا رودينا</h2>
+ <div class="letter">إلى رودينا… ❤️✨
+
+مع بداية سنة جديدة، حبيت أكون من الناس اللي يسيبوا ليكي ذكرى حلوة في أول أيامها.
+
+مش عارف السنة دي مخبّية لينا إيه، ولا إيه الحاجات الحلوة اللي مستنيانا، بس أتمنى من كل قلبي إنها تكون سنة مليانة ضحكة وفرحة ونجاح ليكي.
+
+عايزك تعرفي إن وجودك في حياتي حاجة جميلة، وإن مجرد إنك تبتسمي ممكن يخلي يوم عادي يبقى أحلى بكتير.
+
+أتمنى كل أحلامك تقرب، وكل أمنياتك تتحقق، ومفيش يوم يعدّي عليكي من غير سبب يخليكي تفرحي.
+
+كل سنة وإنتِ طيبة يا رودينا، ويا رب تكون السنة الجديدة بداية لحكايات أجمل وذكريات متتنسيش. ❤️🎆
+
+Happy New Year, Rodina! 🥹❤️</div>
+ <button onclick="showGift()">لسه في مفاجأة ليكي 🎁</button>
+</section>
+
+<section id="gift" class="hidden">
+ <h2>مفاجأة صغيرة ليكي 🥹</h2>
+ <div class="gift" onclick="openGift()">🎁</div>
+ <p>دوسي على الهدية وافتحيها ❤️</p>
+ <div id="giftMessage" class="hidden">
+  <div style="font-size:70px">🧸❤️</div>
+  <h2>هدية ليكي يا رودينا</h2>
+  <p>أتمنى السنة الجديدة تكون جميلة عليكي قد جمال قلبك، وتفضلي دايمًا مبسوطة ومحققة كل اللي نفسك فيه. 🌹</p>
+ </div>
+</section>
+</main>
+
+<footer>صُنعت بكل الحب ❤️ لرودينا<br>Happy New Year 2027 🎆</footer>
+
+<script>
+const stars=document.getElementById('stars');
+for(let i=0;i<65;i++){
+ let s=document.createElement('span');
+ s.className='star';
+ s.textContent='✦';
+ s.style.left=Math.random()*100+'%';
+ s.style.top=Math.random()*100+'%';
+ s.style.fontSize=(8+Math.random()*13)+'px';
+ s.style.animationDelay=Math.random()*2+'s';
+ stars.appendChild(s);
+}
+
+function updateCounter(){
+ const target=new Date('2027-01-01T00:00:00').getTime();
+ let diff=target-Date.now();
+ if(diff<=0){
+  ['days','hours','minutes','seconds'].forEach(id=>document.getElementById(id).textContent='0');
+  document.getElementById('countText').textContent='🎉 سنة جديدة سعيدة يا رودينا! ❤️';
+  return;
+ }
+ document.getElementById('days').textContent=Math.floor(diff/86400000);
+ document.getElementById('hours').textContent=Math.floor(diff%86400000/3600000);
+ document.getElementById('minutes').textContent=Math.floor(diff%3600000/60000);
+ document.getElementById('seconds').textContent=Math.floor(diff%60000/1000);
+}
+updateCounter();
+setInterval(updateCounter,1000);
+
+function start(){
+ document.getElementById('message').classList.remove('hidden');
+ document.getElementById('message').scrollIntoView({behavior:'smooth'});
+ fireworks();
+}
+function showGift(){
+ document.getElementById('gift').classList.remove('hidden');
+ document.getElementById('gift').scrollIntoView({behavior:'smooth'});
+ fireworks();
+}
+function openGift(){
+ document.getElementById('giftMessage').classList.remove('hidden');
+ fireworks();
+}
+
+function heart(){
+ const h=document.createElement('div');
+ h.className='heart';
+ h.textContent=['❤️','💗','💕','✨'][Math.floor(Math.random()*4)];
+ h.style.left=Math.random()*100+'%';
+ h.style.fontSize=(16+Math.random()*20)+'px';
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),5000);
+}
+setInterval(heart,700);
+
+// ألعاب نارية بسيطة
+const canvas=document.getElementById('fireworks');
+const ctx=canvas.getContext('2d');
+let particles=[];
+function resize(){
+ canvas.width=innerWidth;
+ canvas.height=innerHeight;
+}
+resize();
+addEventListener('resize',resize);
+
+function fireworks(){
+ for(let j=0;j<5;j++){
+  setTimeout(()=>{
+   const x=Math.random()*canvas.width;
+   const y=Math.random()*canvas.height*.6;
+   for(let i=0;i<45;i++){
+    const a=Math.PI*2*i/45;
+    const speed=1+Math.random()*4;
+    particles.push({
+     x,y,
+     vx:Math.cos(a)*speed,
+     vy:Math.sin(a)*speed,
+     life:60,
+     color:['#ff9fc9','#ffe29a','#ffffff','#c8a7ff'][Math.floor(Math.random()*4)]
+    });
+   }
+  },j*220);
+ }
+}
+function animate(){
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+ particles=particles.filter(p=>p.life>0);
+ particles.forEach(p=>{
+  p.x+=p.vx;
+  p.y+=p.vy;
+  p.vy+=.025;
+  p.life--;
+  ctx.globalAlpha=p.life/60;
+  ctx.fillStyle=p.color;
+  ctx.beginPath();
+  ctx.arc(p.x,p.y,2,0,Math.PI*2);
+  ctx.fill();
+ });
+ ctx.globalAlpha=1;
+ requestAnimationFrame(animate);
+}
+animate();
+</script>
+</body>
+</html>
